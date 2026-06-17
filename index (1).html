@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minutos de Bienestar UC — El sendero</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Source+Sans+3:wght@400;500;600&family=Caveat:wght@500;600&display=swap');
+
+:root{
+  --paper:        #FAF6EC;
+  --paper-2:      #F2EBDA;
+  --ink:          #2B2620;
+  --ink-soft:     #5B5448;
+  --ink-faint:    #8C8270;
+  --line:         #D8CDB4;
+
+  --c0: #5B4FCF; --c0-soft:#ECE9FB; /* formación */
+  --c1: #0F6E56; --c1-soft:#E3F2EC; /* empatizar */
+  --c2: #1D5FA0; --c2-soft:#E5EFF8; /* definir */
+  --c3: #B8771A; --c3-soft:#FAEFDC; /* idear */
+  --c4: #A04223; --c4-soft:#FAEAE2; /* prototipar */
+  --c5: #8C2F54; --c5-soft:#F8E9EF; /* evaluar */
+  --c6: #42600F; --c6-soft:#EBF1DD; /* reflexión */
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Source Sans 3', sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+.serif{ font-family:'Fraunces', serif; }
+.hand{ font-family:'Caveat', cursive; }
+
+/* texture */
+body{
+  background-image:
+    radial-gradient(circle at 18% 8%, rgba(91,79,207,0.05), transparent 40%),
+    radial-gradient(circle at 85% 70%, rgba(160,66,35,0.05), transparent 45%);
+}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;
+  max-width:760px;
+  margin:0 auto;
+  padding:4.5rem 1.75rem 3rem;
+  text-align:center;
+}
+.hero .kicker{
+  font-size:12.5px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+  margin-bottom:1.1rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+}
+.hero .kicker::before, .hero .kicker::after{
+  content:"";
+  height:1px;
+  width:28px;
+  background:var(--line);
+}
+.hero h1{
+  font-size:clamp(2.1rem, 5vw, 3.1rem);
+  font-weight:500;
+  line-height:1.08;
+  letter-spacing:-0.01em;
+  margin:0 0 1rem;
+}
+.hero h1 em{
+  font-style:italic;
+  font-weight:500;
+  color:var(--c4);
+}
+.hero p.lede{
+  font-size:16.5px;
+  color:var(--ink-soft);
+  line-height:1.65;
+  max-width:540px;
+  margin:0 auto;
+}
+.hero .crew{
+  margin-top:2.2rem;
+  display:flex;
+  justify-content:center;
+  gap:.5rem;
+  flex-wrap:wrap;
+}
+.crew-tag{
+  font-size:12px;
+  color:var(--ink-soft);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:5px 13px;
+  background:rgba(255,255,255,.5);
+}
+
+/* ============ TRAIL MAP (sticky progress) ============ */
+.trailbar{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(250,246,236,.92);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+}
+.trailbar-inner{
+  max-width:880px;
+  margin:0 auto;
+  padding:.7rem 1.25rem;
+  display:flex;
+  align-items:center;
+  gap:.4rem;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.trailbar-inner::-webkit-scrollbar{display:none;}
+.tstep{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  gap:5px;
+  font-size:12px;
+  color:var(--ink-faint);
+  padding:5px 10px 5px 8px;
+  border-radius:16px;
+  border:1px solid transparent;
+  cursor:pointer;
+  background:none;
+  white-space:nowrap;
+  transition:.18s;
+  font-family:inherit;
+}
+.tstep .dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--line);
+  transition:.18s;
+  flex:0 0 auto;
+}
+.tstep.active{
+  color:var(--ink);
+  font-weight:600;
+  border-color:var(--line);
+  background:#fff;
+}
+.tstep.active .dot{ background:currentColor; width:7px; height:7px;}
+.tstep.t0.active{color:var(--c0);} .tstep.t1.active{color:var(--c1);}
+.tstep.t2.active{color:var(--c2);} .tstep.t3.active{color:var(--c3);}
+.tstep.t4.active{color:var(--c4);} .tstep.t5.active{color:var(--c5);}
+.tstep.t6.active{color:var(--c6);}
+.tconn{ width:14px; height:1px; background:var(--line); flex:0 0 auto;}
+
+/* ============ TRAIL (main path) ============ */
+.trail{
+  max-width:760px;
+  margin:0 auto;
+  padding:1rem 1.75rem 6rem;
+  position:relative;
+}
+.spine{
+  position:absolute;
+  left:38px;
+  top:0;
+  bottom:0;
+  width:2px;
+  background:repeating-linear-gradient(to bottom, var(--line) 0, var(--line) 6px, transparent 6px, transparent 12px);
+}
+@media (max-width:600px){ .spine{ left:22px; } }
+
+.stop{
+  position:relative;
+  padding-left:88px;
+  margin-bottom:3.2rem;
+  scroll-margin-top:90px;
+}
+@media (max-width:600px){ .stop{ padding-left:54px; } }
+
+.stop-marker{
+  position:absolute;
+  left:0; top:2px;
+  width:76px; height:76px;
+  border-radius:50%;
+  background:var(--paper);
+  border:1.5px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  z-index:2;
+}
+@media (max-width:600px){
+  .stop-marker{ width:44px; height:44px; font-size:18px; }
+}
+.t0 .stop-marker{ border-color:var(--c0); background:var(--c0-soft); }
+.t1 .stop-marker{ border-color:var(--c1); background:var(--c1-soft); }
+.t2 .stop-marker{ border-color:var(--c2); background:var(--c2-soft); }
+.t3 .stop-marker{ border-color:var(--c3); background:var(--c3-soft); }
+.t4 .stop-marker{ border-color:var(--c4); background:var(--c4-soft); }
+.t5 .stop-marker{ border-color:var(--c5); background:var(--c5-soft); }
+.t6 .stop-marker{ border-color:var(--c6); background:var(--c6-soft); }
+
+.stop-eyebrow{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  margin-bottom:.35rem;
+  padding-top:.6rem;
+}
+.stop-num{
+  font-family:'Fraunces', serif;
+  font-style:italic;
+  font-size:13px;
+  color:var(--ink-faint);
+}
+.stop-tag{
+  font-size:11.5px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  font-weight:600;
+}
+.t0 .stop-tag{color:var(--c0);} .t1 .stop-tag{color:var(--c1);}
+.t2 .stop-tag{color:var(--c2);} .t3 .stop-tag{color:var(--c3);}
+.t4 .stop-tag{color:var(--c4);} .t5 .stop-tag{color:var(--c5);}
+.t6 .stop-tag{color:var(--c6);}
+
+.stop-title{
+  font-family:'Fraunces', serif;
+  font-size:clamp(1.4rem, 3vw, 1.75rem);
+  font-weight:500;
+  margin-bottom:1rem;
+  line-height:1.2;
+}
+
+/* illustration card */
+.scene{
+  border-radius:14px;
+  overflow:hidden;
+  margin-bottom:1.1rem;
+  border:1px solid var(--line);
+  background:#fff;
+}
+.scene svg{ display:block; width:100%; height:auto; }
+
+.stop-body{
+  font-size:15px;
+  line-height:1.75;
+  color:var(--ink-soft);
+}
+.stop-body p{ margin-bottom:.85rem; }
+.stop-body p:last-child{ margin-bottom:0; }
+
+.quote{
+  font-family:'Caveat', cursive;
+  font-size:24px;
+  line-height:1.35;
+  margin:1rem 0;
+  padding:.2rem 0 .2rem 1.1rem;
+  border-left:2.5px solid var(--line);
+  color:var(--ink);
+}
+.t0 .quote{ border-color:var(--c0); } .t1 .quote{ border-color:var(--c1); }
+.t2 .quote{ border-color:var(--c2); } .t3 .quote{ border-color:var(--c3); }
+.t4 .quote{ border-color:var(--c4); } .t5 .quote{ border-color:var(--c5); }
+.t6 .quote{ border-color:var(--c6); }
+
+/* margin note (highlight) */
+.margin-note{
+  margin-top:1.3rem;
+  border-radius:10px;
+  padding:1rem 1.2rem;
+  font-size:13.5px;
+  line-height:1.6;
+  position:relative;
+  transform:rotate(-0.4deg);
+}
+.margin-note .label{
+  display:block;
+  font-size:10.5px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  font-weight:600;
+  margin-bottom:.4rem;
+  opacity:.75;
+}
+.t0 .margin-note{ background:var(--c0-soft); color:#322B6E; }
+.t1 .margin-note{ background:var(--c1-soft); color:#0A3F33; }
+.t2 .margin-note{ background:var(--c2-soft); color:#103A63; }
+.t3 .margin-note{ background:var(--c3-soft); color:#5C3A0E; }
+.t4 .margin-note{ background:var(--c4-soft); color:#5C2614; }
+.t5 .margin-note{ background:var(--c5-soft); color:#561B33; }
+.t6 .margin-note{ background:var(--c6-soft); color:#293D08; }
+
+/* ============ CLOSING ============ */
+.closing{
+  max-width:620px;
+  margin:0 auto;
+  padding:0 1.75rem 5rem;
+  text-align:center;
+}
+.closing .seed{ font-size:34px; margin-bottom:.8rem; }
+.closing h2{
+  font-family:'Fraunces', serif;
+  font-size:1.5rem;
+  font-weight:500;
+  margin-bottom:.9rem;
+}
+.closing p{
+  font-size:14.5px;
+  color:var(--ink-soft);
+  line-height:1.7;
+}
+.closing .sign{
+  margin-top:1.8rem;
+  font-family:'Caveat', cursive;
+  font-size:22px;
+  color:var(--ink-faint);
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: no-preference){
+  .stop{ opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+  .stop.in-view{ opacity:1; transform:translateY(0); }
+}
+
+:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="kicker">Proyecto de innovación · UC</div>
+  <h1>Minutos de <em>Bienestar</em> UC</h1>
+  <p class="lede">El sendero que recorrimos cinco estudiantes — sin conocernos casi nada — para convertir el cansancio compartido de toda una facultad en una pausa de diez minutos.</p>
+  <div class="crew">
+    <span class="crew-tag">🎓 Pedagogía</span>
+    <span class="crew-tag">🧠 Psicología</span>
+    <span class="crew-tag">⚙️ Ingeniería</span>
+    <span class="crew-tag">✏️ Diseño ×2</span>
+  </div>
+</div>
+
+<div class="trailbar">
+  <div class="trailbar-inner" id="trailbar"></div>
+</div>
+
+<div class="trail">
+  <div class="spine"></div>
+  <div id="stops"></div>
+</div>
+
+<div class="closing">
+  <div class="seed">🌱</div>
+  <h2>No diseñamos una app. Diseñamos una pausa.</h2>
+  <p>Empezamos como cinco desconocidos sin saber ni cómo presentarnos. Terminamos siendo el equipo que mejor conocíamos en toda la carrera — y esa, más que la secuencia de ejercicios, fue la prototipa que de verdad importó.</p>
+  <p class="sign">— el equipo de Minutos de Bienestar UC</p>
+</div>
+
+<script>
+const stages = [
+  {
+    icon:"👥", tag:"Formación del grupo", num:"Parada 1", title:"El primer día",
+    color:"t0", accent:"#5B4FCF", soft:"#ECE9FB",
+    scene: `<svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg">
+      <rect width="600" height="240" fill="#ECE9FB"/>
+      <rect x="40" y="190" width="520" height="4" fill="#D6D0F0"/>
+      <g>
+        <circle cx="130" cy="120" r="34" fill="#FCE3C9"/>
+        <rect x="105" y="150" width="50" height="55" rx="14" fill="#5B4FCF"/>
+        <circle cx="230" cy="128" r="34" fill="#F3C9A8"/>
+        <rect x="205" y="158" width="50" height="50" rx="14" fill="#8077E0"/>
+        <circle cx="330" cy="118" r="34" fill="#FCE3C9"/>
+        <rect x="305" y="148" width="50" height="57" rx="14" fill="#3C3489"/>
+        <circle cx="430" cy="126" r="34" fill="#E8B48C"/>
+        <rect x="405" y="156" width="50" height="52" rx="14" fill="#8077E0"/>
+        <circle cx="500" cy="122" r="30" fill="#F3C9A8"/>
+        <rect x="478" y="148" width="44" height="50" rx="13" fill="#5B4FCF"/>
+      </g>
+      <g opacity="0.55">
+        <path d="M168 110 q15 -10 30 0" stroke="#3C3489" stroke-width="2" fill="none"/>
+        <path d="M268 118 q15 -10 30 0" stroke="#3C3489" stroke-width="2" fill="none"/>
+      </g>
+      <text x="300" y="40" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="15" fill="#5B4FCF">cinco desconocidos, una misma sala</text>
+    </svg>`,
+    body:`<p>El día que se formaron los grupos, ninguno de nosotros se conocía. Éramos cinco estudiantes con perspectivas distintas: alguien de Pedagogía, otra de Psicología, uno de Ingeniería y dos de Diseño. Al principio, la sala de clases parecía un mar de miradas incómodas. Nos asignaron por lista y nos miramos sin saber muy bien por dónde empezar.</p>
+<p>Las primeras conversaciones fueron torpes. ¿Quién lideraba? ¿Qué rol tomaba cada uno? Intentamos hacer una lluvia de ideas sin estructura y terminamos con cuatro conversaciones paralelas y ninguna conclusión. Salimos de esa primera sesión frustrados y con más preguntas que respuestas.</p>
+<p>Pero en el camino de regreso, alguien dijo algo que cambió todo. Eso bastó. Encontramos el punto en común que buscábamos: todos habíamos sentido el peso del estrés académico. Esa incomodidad compartida se convirtió en nuestra brújula.</p>`,
+    quote:`"¿Tú también duermes mal en época de pruebas?"`,
+    note:`Dificultad clave: coordinarnos siendo cinco personas que nunca habían trabajado juntas. Aprendimos que el primer paso no era tener una buena idea, sino crear confianza.`
+  },
+  {
+    icon:"🔍", tag:"Empatizar", num:"Parada 2", title:"Escuchar antes de hablar",
+    color:"t1", accent:"#0F6E56", soft:"#E3F2EC",
+    scene:`<svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg">
+      <rect width="600" height="240" fill="#E3F2EC"/>
+      <g>
+        <circle cx="220" cy="115" r="36" fill="#F3C9A8"/>
+        <rect x="192" y="148" width="56" height="60" rx="16" fill="#0F6E56"/>
+        <circle cx="380" cy="120" r="36" fill="#E8B48C"/>
+        <rect x="352" y="153" width="56" height="55" rx="16" fill="#0B5142"/>
+        <path d="M256 112 q44 -22 88 4" stroke="#0F6E56" stroke-width="2.5" fill="none" stroke-dasharray="4 5" opacity="0.6"/>
+        <ellipse cx="300" cy="70" rx="58" ry="26" fill="#fff" opacity="0.85"/>
+        <text x="300" y="76" text-anchor="middle" font-family="Caveat, cursive" font-size="20" fill="#0F6E56">¿cómo fue tu semana?</text>
+      </g>
+      <g opacity="0.5">
+        <circle cx="500" cy="195" r="3" fill="#0F6E56"/>
+        <circle cx="515" cy="190" r="2" fill="#0F6E56"/>
+        <circle cx="80" cy="200" r="3" fill="#0F6E56"/>
+      </g>
+    </svg>`,
+    body:`<p>Para comprender mejor el problema, salimos a entrevistar. Pero aquí llegó nuestra primera gran dificultad: nadie quería hablar con nosotros al principio. Abordábamos a compañeros en los pasillos y muchos respondían con monosílabos o simplemente evitaban el tema, como si admitir el estrés fuera una señal de debilidad.</p>
+<p>Aprendimos a cambiar nuestra aproximación. En vez de preguntar "¿sufres de estrés?", empezamos a preguntar "¿cómo fue tu última semana de pruebas?". Las historias fluyeron solas. Escuchamos a compañeros que comían frente a la pantalla para no perder tiempo, a una profesora que notaba cómo sus alumnos llegaban con los ojos rojos de no dormir, y a un ayudante que confesó haber llorado solo en los baños antes de una clase de apoyo.</p>
+<p>Construimos mapas de empatía y un mapa de viaje del estudiante. El patrón era claro: el estrés no era un evento aislado, era una condición crónica instalada en la cultura universitaria. Nadie hacía pausas. Nadie se lo permitía.</p>`,
+    quote:`"Sé que debería descansar, pero siento que si paro, los demás me pasan a llevar."`,
+    note:`Momento revelador: el estrés no era solo personal — era social.`
+  },
+  {
+    icon:"🎯", tag:"Definir", num:"Parada 3", title:"Dar nombre al problema",
+    color:"t2", accent:"#1D5FA0", soft:"#E5EFF8",
+    scene:`<svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg">
+      <rect width="600" height="240" fill="#E5EFF8"/>
+      <rect x="160" y="40" width="280" height="160" rx="6" fill="#fff" stroke="#C9DCEF" stroke-width="2"/>
+      <g stroke="#1D5FA0" stroke-width="1.5" opacity="0.35">
+        <line x1="160" y1="80" x2="440" y2="80"/>
+        <line x1="160" y1="120" x2="440" y2="120"/>
+        <line x1="160" y1="160" x2="440" y2="160"/>
+      </g>
+      <rect x="185" y="60" width="60" height="40" rx="3" fill="#FCE3C9" transform="rotate(-4 215 80)"/>
+      <rect x="270" y="95" width="60" height="40" rx="3" fill="#BFD9EF" transform="rotate(3 300 115)"/>
+      <rect x="350" y="65" width="55" height="38" rx="3" fill="#1D5FA0" opacity="0.85" transform="rotate(-2 377 84)"/>
+      <rect x="195" y="135" width="58" height="38" rx="3" fill="#A8C9E8" transform="rotate(5 224 154)"/>
+      <circle cx="300" cy="210" r="3" fill="#1D5FA0"/>
+      <text x="300" y="30" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="14" fill="#1D5FA0">¿qué es lo que más se repite?</text>
+    </svg>`,
+    body:`<p>Con todos los hallazgos sobre la mesa — y eran muchos — llegó uno de los momentos más difíciles del proceso: ponernos de acuerdo en cuál era realmente el problema que queríamos resolver.</p>
+<p>Pasamos una tarde entera discutiendo. Alguien quería enfocarse en los hábitos de sueño, otro en la alimentación, uno más en la carga académica excesiva. Estábamos tratando de abarcar demasiado. La facilitadora del curso nos devolvió al mapa de empatía y nos hizo la pregunta correcta.</p>
+<p>La respuesta estaba ahí: la falta de pausas dentro del aula. Nadie salía de una clase de dos horas habiendo respirado conscientemente ni habiendo movido el cuerpo. Redactamos nuestros insights y formulamos preguntas HMW. La que más nos resonó nos dio dirección y, por primera vez, todo el equipo apuntó hacia el mismo lugar.</p>`,
+    quote:`¿Cómo podríamos ayudar a los estudiantes a reducir el estrés académico dentro del aula, sin interrumpir el aprendizaje?`,
+    note:`Definir bien el problema tomó casi tanto tiempo como empatizar. Una pregunta HMW bien formulada vale más que diez ideas mediocres.`
+  },
+  {
+    icon:"💡", tag:"Idear", num:"Parada 4", title:"El caos creativo",
+    color:"t3", accent:"#B8771A", soft:"#FAEFDC",
+    scene:`<svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg">
+      <rect width="600" height="240" fill="#FAEFDC"/>
+      <g>
+        <rect x="70" y="50" width="90" height="80" rx="3" fill="#fff" stroke="#EBCB94" stroke-width="2" transform="rotate(-6 115 90)"/>
+        <text x="115" y="90" text-anchor="middle" font-family="Caveat, cursive" font-size="15" fill="#8C5A0E" transform="rotate(-6 115 90)">música</text>
+        <rect x="190" y="35" width="95" height="80" rx="3" fill="#FCE3C9" stroke="#EBCB94" stroke-width="2" transform="rotate(4 237 75)"/>
+        <text x="237" y="78" text-anchor="middle" font-family="Caveat, cursive" font-size="14" fill="#8C5A0E" transform="rotate(4 237 75)">cápsulas para</text>
+        <text x="237" y="92" text-anchor="middle" font-family="Caveat, cursive" font-size="14" fill="#8C5A0E" transform="rotate(4 237 75)">dormir 😴</text>
+        <rect x="320" y="55" width="88" height="78" rx="3" fill="#fff" stroke="#EBCB94" stroke-width="2" transform="rotate(-3 364 94)"/>
+        <text x="364" y="90" text-anchor="middle" font-family="Caveat, cursive" font-size="14" fill="#8C5A0E" transform="rotate(-3 364 94)">botón</text>
+        <text x="364" y="105" text-anchor="middle" font-family="Caveat, cursive" font-size="14" fill="#8C5A0E" transform="rotate(-3 364 94)">antipánico</text>
+        <rect x="440" y="40" width="92" height="80" rx="3" fill="#F3C9A8" stroke="#EBCB94" stroke-width="2" transform="rotate(5 486 80)"/>
+        <text x="486" y="78" text-anchor="middle" font-family="Caveat, cursive" font-size="14" fill="#8C5A0E" transform="rotate(5 486 80)">10 min de</text>
+        <text x="486" y="93" text-anchor="middle" font-family="Caveat, cursive" font-size="14" fill="#8C5A0E" transform="rotate(5 486 80)">pausa activa</text>
+        <circle cx="486" cy="80" r="42" fill="none" stroke="#B8771A" stroke-width="2.5" transform="rotate(5 486 80)"/>
+      </g>
+      <g opacity="0.5">
+        <rect x="150" y="160" width="70" height="58" rx="3" fill="#fff" stroke="#EBCB94" stroke-width="2" transform="rotate(-5 185 189)"/>
+        <rect x="270" y="170" width="70" height="58" rx="3" fill="#fff" stroke="#EBCB94" stroke-width="2" transform="rotate(3 305 199)"/>
+        <rect x="390" y="160" width="70" height="58" rx="3" fill="#fff" stroke="#EBCB94" stroke-width="2" transform="rotate(-2 425 189)"/>
+      </g>
+    </svg>`,
+    body:`<p>La sesión de lluvia de ideas fue, sin duda, la más caótica y también la más divertida. Nos propusimos que ninguna idea era mala y en 20 minutos llenamos tres papelógrafos. Había propuestas serias — música ambiental, meditación guiada, ejercicios de respiración — y otras que nos hicieron reír: una sala de cápsulas para dormir entre clases, un botón antipánico en cada pupitre, un semáforo del estrés en la puerta del aula.</p>
+<p>Hicimos benchmarking y encontramos referencias en universidades de otros países: pausas activas en Brasil, mindfulness en clases de Stanford, técnicas de bienestar en el sistema educativo finlandés. Nos dimos cuenta de que la idea existía, pero nadie la había implementado sistemáticamente en nuestra facultad.</p>
+<p>Después de votar y debatir, convergimos en la propuesta más simple y más poderosa: diez minutos de pausa activa al inicio o mitad de cada clase, con estiramientos, respiración y una pequeña dinámica de conexión grupal. Así nació Minutos de Bienestar UC.</p>`,
+    quote:null,
+    note:`Tensión del equipo: alguien quería una app, otro algo más analógico. Acordamos empezar con lo mínimo viable — lo físico y presente — antes de escalar a tecnología.`
+  },
+  {
+    icon:"🧩", tag:"Prototipar", num:"Parada 5", title:"De la idea a la acción",
+    color:"t4", accent:"#A04223", soft:"#FAEAE2",
+    scene:`<svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg">
+      <rect width="600" height="240" fill="#FAEAE2"/>
+      <rect x="50" y="190" width="500" height="4" fill="#EBC7B5"/>
+      <g>
+        <circle cx="160" cy="110" r="28" fill="#F3C9A8"/>
+        <path d="M138 150 q22 -14 44 0 l0 45 q-22 10 -44 0 z" fill="#A04223"/>
+        <path d="M138 150 q-18 -6 -22 -28" stroke="#F3C9A8" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <circle cx="260" cy="105" r="28" fill="#E8B48C"/>
+        <path d="M238 145 q22 -14 44 0 l-6 50 q-16 8 -32 0 z" fill="#7A301A"/>
+        <path d="M282 145 q18 -10 18 -34" stroke="#E8B48C" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <circle cx="360" cy="108" r="28" fill="#FCE3C9"/>
+        <path d="M338 148 q22 -14 44 0 l3 48 q-23 9 -46 0 z" fill="#C45A33"/>
+        <path d="M338 148 q-20 -4 -26 -26" stroke="#FCE3C9" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <circle cx="450" cy="112" r="28" fill="#F3C9A8"/>
+        <path d="M428 152 q22 -14 44 0 l-4 46 q-18 8 -36 0 z" fill="#A04223"/>
+        <path d="M472 152 q18 -8 16 -30" stroke="#F3C9A8" stroke-width="10" fill="none" stroke-linecap="round"/>
+      </g>
+      <text x="300" y="35" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="15" fill="#A04223">la primera pausa, 35 estudiantes</text>
+    </svg>`,
+    body:`<p>Diseñamos nuestro prototipo en dos dimensiones: una conceptual, con un lienzo de propuesta de valor y un modelo canvas; y otra práctica, con una secuencia de actividades de diez minutos lista para llevar a clases reales.</p>
+<p>La primera vez que lo probamos fue en una clase de Metodología de 35 estudiantes. Llegamos nerviosos, con una playlist preparada y una secuencia de estiramientos impresos en papel. Cuando anunciamos que íbamos a "hacer una pausa de bienestar", hubo risas incómodas. Alguien murmuró algo y otro sacó el teléfono.</p>
+<p>Pero empezamos de todas formas. A los dos minutos, algo cambió. Las risas se convirtieron en silencio. A los cinco minutos, todos seguían la secuencia. Al terminar, el profesor nos dijo que nunca había visto a ese grupo tan tranquilo antes de una discusión compleja: más participación, mejor concentración, menos tensión visible. Lo repetimos en una segunda clase, esta vez de Diseño, con un resultado similar. Teníamos evidencia. Teníamos un prototipo que funcionaba.</p>`,
+    quote:null,
+    note:`El momento que lo cambió todo: una estudiante que normalmente no participaba levantó la mano por primera vez después de la pausa.`
+  },
+  {
+    icon:"🔄", tag:"Evaluar", num:"Parada 6", title:"Escuchar de nuevo",
+    color:"t5", accent:"#8C2F54", soft:"#F8E9EF",
+    scene:`<svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg">
+      <rect width="600" height="240" fill="#F8E9EF"/>
+      <rect x="120" y="50" width="180" height="110" rx="8" fill="#fff" stroke="#EFCAD9" stroke-width="2" transform="rotate(-3 210 105)"/>
+      <g transform="rotate(-3 210 105)" stroke="#8C2F54" stroke-width="1.4" opacity="0.5">
+        <line x1="140" y1="80" x2="280" y2="80"/>
+        <line x1="140" y1="100" x2="260" y2="100"/>
+        <line x1="140" y1="120" x2="270" y2="120"/>
+      </g>
+      <rect x="300" y="90" width="180" height="110" rx="8" fill="#fff" stroke="#EFCAD9" stroke-width="2" transform="rotate(3 390 145)"/>
+      <g transform="rotate(3 390 145)" stroke="#8C2F54" stroke-width="1.4" opacity="0.5">
+        <line x1="320" y1="120" x2="460" y2="120"/>
+        <line x1="320" y1="140" x2="440" y2="140"/>
+        <line x1="320" y1="160" x2="450" y2="160"/>
+      </g>
+      <circle cx="345" cy="60" r="20" fill="#8C2F54" opacity="0.15"/>
+      <path d="M337 60 l6 6 l12 -14" stroke="#8C2F54" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="300" y="30" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="14" fill="#8C2F54">tres versiones, una sola idea</text>
+    </svg>`,
+    body:`<p>Recolectamos retroalimentación a través de formularios cortos y conversaciones informales al final de cada sesión. Las respuestas fueron honestas, a veces incómodas y siempre valiosas.</p>
+<p>Algunos pedían música más suave, porque la nuestra era "demasiado animada para las 8 de la mañana". Otros sugerían adaptar las pausas según la materia: no es lo mismo una pausa antes de una clase teórica que antes de un taller práctico. Un grupo pidió que las actividades fueran optativas para quienes tuvieran lesiones físicas. Una profesora señaló que diez minutos era mucho tiempo para clases de 50 minutos y propuso una versión de cinco.</p>
+<p>Ajustamos el prototipo: creamos tres versiones según la duración de la clase, integramos opciones de movimiento sentado para personas con movilidad reducida y preparamos una guía para que los propios docentes pudieran facilitar las pausas sin depender de nosotros.</p>`,
+    quote:null,
+    note:`Lección fundamental: el prototipo no era el destino, era el inicio de una conversación. Evaluar bien requiere la humildad de escuchar lo que no quieres oír.`
+  },
+  {
+    icon:"🌱", tag:"Reflexión final", num:"Parada 7", title:"Lo que el viaje nos dejó",
+    color:"t6", accent:"#42600F", soft:"#EBF1DD",
+    scene:`<svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg">
+      <rect width="600" height="240" fill="#EBF1DD"/>
+      <path d="M300 210 q-4 -70 0 -140" stroke="#42600F" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M300 150 q-30 -10 -42 -34" stroke="#5C8A1A" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M300 120 q32 -8 46 -30" stroke="#5C8A1A" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M300 90 q-20 -6 -28 -22" stroke="#5C8A1A" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="252" cy="112" rx="16" ry="10" fill="#7CA82E" transform="rotate(-30 252 112)"/>
+      <ellipse cx="352" cy="86" rx="17" ry="10" fill="#7CA82E" transform="rotate(25 352 86)"/>
+      <ellipse cx="266" cy="74" rx="14" ry="9" fill="#8FBE3E" transform="rotate(-20 266 74)"/>
+      <circle cx="300" cy="210" r="10" fill="#42600F" opacity="0.18"/>
+      <text x="300" y="35" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="15" fill="#42600F">una pausa que sigue creciendo</text>
+    </svg>`,
+    body:`<p>Empezamos como cinco desconocidos que no sabían ni cómo presentarse en una reunión. Terminamos como un equipo que había diseñado, probado y ajustado una solución real a un problema real, con evidencia y con personas reales involucradas.</p>
+<p>El Design Thinking nos enseñó algo que ningún manual podría haber explicado del mismo modo: que las mejores soluciones no nacen de la brillantez individual, sino de la escucha colectiva. Que el fracaso de la primera sesión desordenada era parte del proceso. Que las risas incómodas en el aula eran el primer paso hacia algo genuino.</p>
+<p>Minutos de Bienestar UC no busca solo reducir el estrés de un momento. Busca sembrar una cultura diferente: una universidad donde detenerse no sea una señal de debilidad, sino un acto de inteligencia. Donde el bienestar no sea un complemento del aprendizaje, sino su condición.</p>`,
+    quote:null,
+    note:`Nuestra conclusión: el mayor prototipo que construimos no fue la secuencia de ejercicios — fue el equipo mismo.`
+  }
+];
+
+const trailbar = document.getElementById('trailbar');
+const stopsEl = document.getElementById('stops');
+
+stages.forEach((s, i) => {
+  // trailbar step
+  const step = document.createElement('button');
+  step.className = `tstep ${s.color}`;
+  step.innerHTML = `<span class="dot"></span>${s.icon} ${s.tag}`;
+  step.onclick = () => document.getElementById('stop-'+i).scrollIntoView({behavior:'smooth', block:'start'});
+  trailbar.appendChild(step);
+  if(i < stages.length-1){
+    const conn = document.createElement('div');
+    conn.className = 'tconn';
+    trailbar.appendChild(conn);
+  }
+
+  // stop
+  const stop = document.createElement('div');
+  stop.className = `stop ${s.color}`;
+  stop.id = 'stop-'+i;
+  stop.innerHTML = `
+    <div class="stop-marker">${s.icon}</div>
+    <div class="stop-eyebrow">
+      <span class="stop-num">${s.num}</span>
+      <span class="stop-tag">${s.tag}</span>
+    </div>
+    <div class="stop-title">${s.title}</div>
+    <div class="scene">${s.scene}</div>
+    <div class="stop-body">${s.body}</div>
+    ${s.quote ? `<div class="quote">${s.quote}</div>` : ''}
+    <div class="margin-note">
+      <span class="label">Lo que aprendimos</span>
+      ${s.note}
+    </div>
+  `;
+  stopsEl.appendChild(stop);
+});
+
+// scroll spy for trailbar active state + reveal animation
+const stopEls = Array.from(document.querySelectorAll('.stop'));
+const stepEls = Array.from(document.querySelectorAll('.tstep'));
+
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('in-view');
+    }
+  });
+}, {threshold:0.15});
+stopEls.forEach(el=>io.observe(el));
+
+const spy = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    const idx = stopEls.indexOf(entry.target);
+    if(entry.isIntersecting){
+      stepEls.forEach(b=>b.classList.remove('active'));
+      stepEls[idx].classList.add('active');
+      stepEls[idx].scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+    }
+  });
+}, {threshold:0, rootMargin:"-45% 0px -45% 0px"});
+stopEls.forEach(el=>spy.observe(el));
+</script>
+</body>
+</html>
